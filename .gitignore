@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+
+# Environment / secrets — NEVER commit these
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# Misc
+*.log
+.DS_Store
