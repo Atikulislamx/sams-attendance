@@ -1,6 +1,18 @@
+// SAMS — login page (Phase 2). Real Supabase Auth via server action.
+"use client";
+
 import Link from "next/link";
+import { useActionState } from "react";
+import { signInWithRoll } from "./actions";
+
+const inputClass =
+  "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-900";
 
 export default function LoginPage() {
+  const [state, action, pending] = useActionState(signInWithRoll, {
+    error: "",
+  } as { error: string } | { ok: true });
+
   return (
     <main className="mx-auto max-w-md px-4 py-12">
       <h1 className="text-2xl font-bold">Log in</h1>
@@ -8,12 +20,15 @@ export default function LoginPage() {
         Students log in with their roll number and password. Teachers and the
         Super Admin use their own accounts.
       </p>
-      <p className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
-        Phase 1 placeholder — the login form is not wired up yet. Real
-        authentication (Supabase Auth, server-side) is built in Phase 3. No
-        credentials are stored or checked here.
-      </p>
-      <form className="mt-6 space-y-4">
+      {"error" in state && state.error ? (
+        <p
+          role="alert"
+          className="mt-4 rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-200"
+        >
+          {state.error}
+        </p>
+      ) : null}
+      <form action={action} className="mt-6 space-y-4">
         <div>
           <label htmlFor="roll" className="block text-sm font-medium">
             Roll number
@@ -24,7 +39,8 @@ export default function LoginPage() {
             type="text"
             autoComplete="username"
             placeholder="e.g. 2024-001"
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-900"
+            required
+            className={inputClass}
           />
         </div>
         <div>
@@ -36,15 +52,16 @@ export default function LoginPage() {
             name="password"
             type="password"
             autoComplete="current-password"
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-900"
+            required
+            className={inputClass}
           />
         </div>
         <button
           type="submit"
-          disabled
-          className="w-full cursor-not-allowed rounded-lg bg-blue-900 px-5 py-3 font-medium text-white opacity-50"
+          disabled={pending}
+          className="w-full rounded-lg bg-blue-900 px-5 py-3 font-medium text-white disabled:opacity-50"
         >
-          Log in (coming in Phase 3)
+          {pending ? "Signing in…" : "Log in"}
         </button>
       </form>
       <p className="mt-6 text-sm">
